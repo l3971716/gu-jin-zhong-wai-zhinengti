@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>樊登讲书 ·《多赢谈判》学习总结</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f7f3ea'/%3E%3Ccircle cx='32' cy='34' r='18' fill='none' stroke='%23a83226' stroke-width='4'/%3E%3Cpath d='M32 16 L32 52' stroke='%23a83226' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f7f3ea; --paper2:#efe9db; --ink:#2b2a26; --ink2:#5a5449;
+    --red:#a83226; --green:#2e6b4f; --gold:#b08a4a; --line:#ddd5c4;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,"PingFang SC",serif;
+    font-size:17px; line-height:1.85; letter-spacing:.2px;
+    padding:0 0 64px;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px}
+  /* 封面 */
+  header{padding:44px 0 26px;position:relative;border-bottom:1px solid var(--line)}
+  .kicker{font-size:13px;letter-spacing:3px;color:var(--gold);font-family:"PingFang SC",sans-serif}
+  h1{font-size:32px;line-height:1.3;margin:12px 0 6px;letter-spacing:1px;font-weight:600}
+  .sub{font-size:16px;color:var(--ink2);margin:0 0 14px}
+  .byline{font-size:13px;color:#8b8371;font-family:"PingFang SC",sans-serif;line-height:1.7}
+  .seal{
+    position:absolute;right:6px;top:42px;width:62px;height:62px;border:2.5px solid var(--red);
+    border-radius:4px;display:flex;align-items:center;justify-content:center;
+    color:var(--red);font-size:15px;line-height:1.15;text-align:center;letter-spacing:1px;
+    transform:rotate(-6deg);opacity:.85;font-weight:600;padding:4px
+  }
+  /* 通用 */
+  h2{font-size:21px;margin:44px 0 14px;letter-spacing:.5px;font-weight:600;position:relative;padding-left:14px}
+  h2::before{content:"";position:absolute;left:0;top:.42em;width:5px;height:.92em;background:var(--red);border-radius:1px}
+  h3{font-size:17.5px;margin:26px 0 8px;font-weight:600;color:var(--ink)}
+  p{margin:0 0 14px}
+  em{font-style:normal;color:var(--red);font-weight:600}
+  .hl{background:linear-gradient(transparent 62%, #e8d9a8 62%);padding:0 2px}
+  blockquote{
+    margin:22px 0;padding:14px 18px;background:var(--paper2);border-left:3px solid var(--gold);
+    font-size:15.5px;color:var(--ink2);line-height:1.9
+  }
+  blockquote b{color:var(--ink)}
+  /* 卡片 */
+  .card{background:#fffdf7;border:1px solid var(--line);border-radius:10px;padding:16px 16px 6px;margin:18px 0}
+  .card .t{font-size:14px;letter-spacing:2px;color:var(--red);font-family:"PingFang SC",sans-serif;margin-bottom:8px}
+  /* 公式 */
+  .formula{
+    text-align:center;padding:22px 12px;margin:20px 0;background:#fffdf7;
+    border:1px dashed var(--gold);border-radius:10px;font-size:16.5px;line-height:2
+  }
+  .formula .big{font-size:20px;font-weight:600;letter-spacing:.5px}
+  .formula .small{font-size:13px;color:#8b8371;font-family:"PingFang SC",sans-serif}
+  /* 比萨 */
+  .pies{display:flex;gap:14px;justify-content:center;margin:22px 0 6px;flex-wrap:wrap}
+  .pie{text-align:center;flex:1 1 150px}
+  .pie .ring{width:138px;height:138px;border-radius:50%;margin:0 auto;position:relative}
+  .pie .ring::after{
+    content:"";position:absolute;inset:34px;background:#fffdf7;border-radius:50%;
+    box-shadow:inset 0 0 0 1px var(--line)
+  }
+  .pie .lab{margin-top:10px;font-size:13.5px;color:var(--ink2);font-family:"PingFang SC",sans-serif}
+  .pie .num{font-size:15px;color:var(--ink);font-weight:600}
+  .p0 .ring{background:conic-gradient(var(--red) 0 120deg, var(--green) 120deg 180deg, #d8d2c4 180deg 360deg)}
+  .p1 .ring{background:conic-gradient(var(--red) 0 210deg, var(--green) 210deg 360deg)}
+  .legend{display:flex;gap:16px;justify-content:center;font-size:13px;color:var(--ink2);font-family:"PingFang SC",sans-serif;margin-bottom:6px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  /* 反常识 */
+  .truth{border-top:2px solid var(--ink);padding-top:12px;margin-top:30px}
+  .truth .no{font-family:"PingFang SC",sans-serif;font-size:12px;letter-spacing:3px;color:var(--gold)}
+  /* 数字流 */
+  .calc{background:#fffdf7;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0;font-family:"PingFang SC",sans-serif;font-size:14.5px;line-height:2.1}
+  .calc .row{display:flex;justify-content:space-between;border-bottom:1px dotted #e3ddcd;padding:3px 0}
+  .calc .row:last-child{border:none;color:var(--red);font-weight:600}
+  /* 步骤 */
+  .steps{counter-reset:s;margin:18px 0}
+  .step{position:relative;padding:0 0 18px 42px;border-left:1px solid var(--line);margin-left:14px}
+  .step:last-child{border-left-color:transparent;padding-bottom:0}
+  .step::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;left:-15px;top:-2px;width:30px;height:30px;border-radius:50%;
+    background:var(--red);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;
+    font-family:"PingFang SC",sans-serif
+  }
+  .step b{display:block;font-size:16.5px;margin-bottom:2px}
+  .step span{font-size:15px;color:var(--ink2)}
+  /* 表格 */
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;table-layout:fixed}
+  col.c1{width:46%} col.c2{width:54%}
+  th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;line-height:1.7}
+  th{font-size:13px;color:var(--gold);letter-spacing:1px;font-family:"PingFang SC",sans-serif;font-weight:600}
+  td.bad{color:#8b8371}
+  td.good{color:var(--green);font-weight:600}
+  /* 速记 */
+  .memo{background:var(--ink);color:#f4efe3;border-radius:12px;padding:22px 20px;margin:26px 0}
+  .memo h3{color:#f4efe3;margin-top:0;font-size:17px;letter-spacing:2px}
+  .memo ol{margin:0;padding-left:20px}
+  .memo li{margin-bottom:10px;font-size:15.5px;line-height:1.8;color:#efe8d8}
+  .memo li:last-child{margin-bottom:0}
+  /* 页脚 */
+  footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:#8b8371;line-height:1.9;font-family:"PingFang SC",sans-serif}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border:1px solid var(--line);border-radius:20px;color:var(--ink2);margin:0 6px 6px 0;font-family:"PingFang SC",sans-serif}
+  @media (max-width:400px){
+    body{font-size:16.5px}
+    h1{font-size:27px}
+    h2{font-size:19.5px}
+    .seal{width:54px;height:54px;font-size:13px}
+    .pie .ring{width:118px;height:118px}
+    .pie .ring::after{inset:30px}
+  }
+  @media print{
+    body{background:#fff}
+    .memo{background:#fff;color:#000;border:2px solid #000}
+    .memo h3,.memo li{color:#000}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="seal">多赢<br>谈判</div>
+  <div class="kicker">樊登讲书 · 学习总结</div>
+  <h1>别再分错了那块蛋糕</h1>
+  <p class="sub">《多赢谈判：用博弈论做大蛋糕、分好蛋糕》</p>
+  <p class="byline">
+    [美] 巴里·J. 奈尔伯夫 著　熊浩　郜嘉奇 译　中信出版集团<br>
+    耶鲁大学最受欢迎的谈判课 · 源自两千年前《塔木德》
+  </p>
+</header>
+
+<p style="margin-top:26px">咱们先算一笔账。科学家统计过：一个普通人，一天要谈判六到七次。</p>
+<p>跟老板谈加薪，跟客户谈价格，跟孩子谈几点关灯睡觉，跟爱人谈这个周末回谁家。你以为谈判是商务人士的事，其实它是一件你天天在做、却从来没系统学过的事。</p>
+<p>这本《多赢谈判》，就是把这件天天在做的事，拆成了一道可以算的数学题。</p>
+
+<blockquote><b>一句话总结：</b>你要分的，从来不是那块蛋糕的总数，而是"因为谈成了"才多出来的那一块。</blockquote>
+
+<h2>一、那个卖比萨的故事</h2>
+
+<p>路边新开一家比萨店做活动。一个 12 片的比萨，A 和 B 如果商量好怎么分，就免费送一整个；商量不好，就只能各拿各的——A 4 片，B 2 片。</p>
+<p>你是 A，你坐下来怎么谈？</p>
+<p>大多数人的第一反应是：我本来就有 4 片打底，那这 12 片至少不能少于 4 片，能多抢就多抢。于是两个人盯着 12 片开始拉锯。</p>
+<p>奈尔伯夫说：<em>你盯错了数字。</em>这 12 片里，有 6 片本来就不属于任何一方——是"谈成"这件事本身变出来的。</p>
+
+<div class="pies">
+  <div class="pie p0">
+    <div class="ring"></div>
+    <div class="lab"><span class="num">4 + 2 = 6 片</span><br>谈崩了，各拿各的</div>
+  </div>
+  <div class="pie p1">
+    <div class="ring"></div>
+    <div class="lab"><span class="num">7 + 5 = 12 片</span><br>谈成了，多出 6 片</div>
+  </div>
+</div>
+<div class="legend">
+  <span><i class="dot" style="background:#a83226"></i>A 的份额</span>
+  <span><i class="dot" style="background:#2e6b4f"></i>B 的份额</span>
+  <span><i class="dot" style="background:#d8d2c4"></i>谈崩就消失</span>
+</div>
+
+<p>所以正确的分法是：多出来的 6 片，一人一半，各 3 片。结果 A 拿 4+3=7 片，B 拿 2+3=5 片。</p>
+<p>请注意这个结果：<em>A 拿 7，B 拿 5，不是一人 6 片。</em>被平分的，是增量，不是总数。</p>
+<p>这就是全书唯一需要死死记住的一句话。</p>
+
+<h2>二、把它变成一道公式</h2>
+
+<div class="formula">
+  <div class="big">谈判蛋糕 ＝ 合作总收益 －（我的替代方案 ＋ 你的替代方案）</div>
+  <div class="small">替代方案 ＝ 谈崩了，我转身能拿到的那份</div>
+</div>
+
+<p>书里举过一个算术题：我自己能赚 2 万，你能赚 20 万，咱俩合作能赚 30 万。这时候你要平分这 30 万，对面当然不干——凭什么是 15 万。</p>
+<p>该平分的是 30 －（2 ＋ 20）＝ 8 万。一人 4 万，最后我拿 6 万，你拿 24 万。</p>
+<p>看起来悬殊，但它是公平的。<em>公平不是结果一样多，公平是各自在原有的基础上，多拿到一样多。</em></p>
+
+<div class="truth">
+  <div class="no">反 常 识 之 一</div>
+  <h3>贡献大不大，跟块头没关系</h3>
+  <p>一家大公司想收购一家小公司。大公司渠道强，能帮小公司把原料成本一年省下 3000 万。这 3000 万，就是蛋糕。</p>
+  <p>很多人会按规模分：两家是 2 比 1，那就 2000 万 / 1000 万，听着挺合理。可如果两家规模是 1000 比 1 呢？小公司连 3 万都分不到。</p>
+  <p>书里那句话特别妙：想衡量谁对这块蛋糕贡献更大，就像问"花生酱巧克力杯里，巧克力和花生酱哪个更重要"——没有答案，因为两个都必不可少。</p>
+  <p>缺了任何一方，蛋糕就是零。所以贡献相等，所以增量平分。<em>你再弱小，只要你不可替代，你就有资格拿走一半的增量。</em></p>
+</div>
+
+<div class="truth">
+  <div class="no">反 常 识 之 二</div>
+  <h3>"各让一半"是最贵的妥协</h3>
+  <p>书里那个域名故事，我讲给你听。</p>
+  <p>朋友去注册公司商标域名，发现被人抢注了。对方开口要 2500 美元。这是典型的高开价策略——先喊个天价，把锚点钉死。</p>
+  <div class="calc">
+    <div class="row"><span>对方最初开价</span><span>2500 美元</span></div>
+    <div class="row"><span>走 ICANN 争议程序拿回域名</span><span>1300 美元</span></div>
+    <div class="row"><span>对方的替代方案（域名对他价值为 0）</span><span>0</span></div>
+    <div class="row"><span>所以真正的蛋糕只有</span><span>1300 美元</span></div>
+  </div>
+  <p>算清了蛋糕，朋友回信：我们争的其实是这 1300 美元，一人一半，我付你 650。对方从 2500 降到 1100，朋友不松口；对方又提 900 成交——"咱们各让一步"。</p>
+  <p>900 是什么？是 1100 和 650 的中间点。很多人这时候就签了，觉得对方让了这么多，很有诚意。</p>
+  <blockquote><b>但 1100 是随口喊的，650 是算出来的。武断和公平的中间点，仍然是武断。</b></blockquote>
+  <p>朋友三天没回信。三天后，对方接受 650。</p>
+  <p>这一条值多少钱？比这单省下的 650 美元重要得多——它意味着你以后每一次听到"咱们各让一半"的时候，能先问一句：这个"一半"，是谁的起点和谁的终点之间的那一半。</p>
+</div>
+
+<div class="truth">
+  <div class="no">反 常 识 之 三</div>
+  <h3>你更需要，不代表你该少拿</h3>
+  <p>很多人一坐下就先在心里退了三步：这事对我太重要了，我输不起，能让就让吧。</p>
+  <p>书里的答案是：<em>你在乎的程度，不改变蛋糕的大小，也不改变公平的分法。</em>你更需要这份合同，不等于你只配拿三成。</p>
+  <p>但它确实影响一件事——谈判力。因为你的着急，是会被对方看见的。</p>
+  <p>所以正确的做法不是"我更在乎所以我让步"，而是"我更在乎，所以我要把时间、风险、付款节奏、售后责任这些变量统统搬上桌，用条款去换空间"。<span class="hl">把着急，翻译成条件。</span></p>
+</div>
+
+<h2>三、上桌之前，按这四步走</h2>
+
+<div class="steps">
+  <div class="step"><b>算存量</b><span>不谈，我各自能拿到什么。注意，替代方案不是"我的底线"，而是"我转身就走，实际能落地的那条路"。底线是情绪，替代方案是事实。</span></div>
+  <div class="step"><b>算增量</b><span>谈成之后，总共多出来多少。这一步最容易错：拿总数当蛋糕。</span></div>
+  <div class="step"><b>分增量</b><span>一人一半，不许多也不许少。这一半不是客气，是逻辑——没有对方，这半块根本不存在。</span></div>
+  <div class="step"><b>做大再分</b><span>先别急着切。看看双方在乎的东西是不是不一样，能不能换一换，把饼先做大。这是书里第四部分，也是最见功力的一段。</span></div>
+</div>
+
+<h2>四、书里三个真打过的仗</h2>
+
+<h3>1. 把公司卖给可口可乐</h3>
+<p>作者自己创过业——诚实茶（Honest Tea），后来卖给了可口可乐。面对这种量级的对手，最自然的姿态是"您开价，我能接受就接受"。他用的是另一套：先把"我能给你带来什么、你拿不到我会损失什么"摆清楚，让对方看见这块蛋糕是两个人一起做出来的。结果不是被一口价收编，而是拿到了对等的条件。</p>
+
+<h3>2. 帮 NBA 老板和球员工会谈</h3>
+<p>劳资谈判是出了名的零和局。他的介入方式不是"谁更强势"，而是先把"谈崩了双方各自损失多少"算给对方看——停摆的损失，就是那块谁都不想看见它出现的蛋糕。</p>
+
+<h3>3. 一个要提前退租的年轻人</h3>
+<p>工作调动，租约还剩半年，按合同要付违约金。他没有去求房东通融，而是算了一笔账：我现在走，你的房子要空两个月；我帮你找到下家，你少空一个月。少空的那一个月，就是咱俩的增量。一人一半，违约金就这么谈下来了。</p>
+<p>你看，<em>这三件事的共同点是：他没有把对方当对手，他把对方当"共同持有一块蛋糕的人"。</em></p>
+
+<h2>五、现实没那么干净，五种情况怎么办</h2>
+
+<table>
+  <colgroup><col class="c1"><col class="c2"></colgroup>
+  <tr><th>遇到的情况</th><th>书里的解法</th></tr>
+  <tr><td>不确定蛋糕到底存不存在</td><td class="good">别赌，把不确定性切开：先小额试水、分阶段交付、按结果付款。</td></tr>
+  <tr><td>两边对蛋糕大小的看法完全不同</td><td class="good">先谈"怎么算"，再谈"分多少"。算法谈不拢，数字永远谈不拢。</td></tr>
+  <tr><td>桌上有第三方</td><td class="good">把第三方的得失也写进账本，否则他一定在桌子底下掀桌。</td></tr>
+  <tr><td>多方谈判</td><td class="good">逻辑不变：先算每个人"不谈能拿多少"，剩下的增量再分。人多只让账更复杂，不让原则变。</td></tr>
+  <tr><td>对方就是想吃掉你</td><td class="good">把所有承诺写进条款，按最终结果结算。别信口头，信结构。</td></tr>
+</table>
+
+<h2>六、怎么把蛋糕做大</h2>
+
+<p>前三步是"分得公平"，这一步是"分得更多"。书里给了三句可以直接拿去用的话：</p>
+
+<div class="card">
+  <div class="t">第 一 句</div>
+  <p><b>先给对方他想要的。</b>谈判者常常把力气花在"怎么不给他那么多"上。但如果你能找到一条路，让他拿到他最在乎的那部分，这条路往往也是你拿到自己想要的东西的最短路径。</p>
+</div>
+
+<div class="card">
+  <div class="t">第 二 句</div>
+  <p><b>把他的立场，替他说出来。</b>没有比"站在他的角度把道理讲清楚"更能卸掉对方防备的了。你替他说完，他就不用再喊了。</p>
+</div>
+
+<div class="card">
+  <div class="t">第 三 句</div>
+  <p><b>说"好的，如果……"，别说"不行，除非……"。</b>前者是往前推，后者是往回顶。同一件事，两种说法，对方的耳朵开合不一样。</p>
+</div>
+
+<p>还有一招叫"虚拟场景"：如果对方坚持他那套分法，你就把数字换一换——"按您这个算法，如果规模是 1000 比 1，我只能拿 3 万，您觉得这合理吗？"让他自己的方法在极端情况下崩塌，比你说一百句"不公平"都有用。</p>
+
+<h2>七、45 条建议里，最硬的 12 条</h2>
+
+<p>书末附了 45 条建议，分五组：基本原则、蛋糕、做大蛋糕、让对方接受、注意事项。我按自己的理解，挑了 12 条最能立刻用的（下面是我做的提炼，不是原文照抄）：</p>
+
+<table>
+  <colgroup><col class="c1"><col class="c2"></colgroup>
+  <tr><th>建议</th><th>为什么</th></tr>
+  <tr><td>先算账，再开口</td><td class="good">没算清蛋糕就报价，等于蒙眼出价。</td></tr>
+  <tr><td>谈判前写下双方替代方案</td><td class="good">写不出来，说明你还没准备好谈。</td></tr>
+  <tr><td>永远不要随口报一个价</td><td class="good">你的第一个数字会成为对方的锚。</td></tr>
+  <tr><td>报价要带推导过程</td><td class="good">有推导的价才站得住，否则只是又一个立场。</td></tr>
+  <tr><td>对方开天价，先别急</td><td class="good">先算蛋糕，天价会自动缩水。</td></tr>
+  <tr><td>不要用"各让一半"收尾</td><td class="good">中间点不自动等于公平点。</td></tr>
+  <tr><td>对方强势，不等于他该多分</td><td class="good">强势改变的是气势，不是贡献。</td></tr>
+  <tr><td>自己更需要，也不主动降价</td><td class="good">需要不是筹码，条款才是。</td></tr>
+  <tr><td>把时间、风险、付款方式搬上桌</td><td class="good">它们是钱，只是长得不像钱。</td></tr>
+  <tr><td>每一个让步，都换一个条件</td><td class="good">"如果……我就……"，让步才不会变成习惯。</td></tr>
+  <tr><td>拒绝的时候，给一条替代路</td><td class="good">只拒绝不给路，谈崩的概率翻倍。</td></tr>
+  <tr><td>一次谈不成，也要留住关系</td><td class="good">关系就是你的下一次替代方案。</td></tr>
+</table>
+
+<h2>八、它跟樊登讲过的其他书，是能串起来的</h2>
+
+<p><b>跟《可复制的领导力》串：</b>领导力是"让别人愿意跟你干"，谈判是"让别人愿意跟你换"。底层是同一件事——先看见对方的需求，再谈自己的要求。</p>
+<p><b>跟《低风险创业》串：</b>创业最大的风险，是把自己逼到"只能接受这一个条件"。替代方案越多，你越安全。这也正是这本书反复强调"替代方案"的原因。</p>
+<p><b>跟亲子那几本串：</b>跟孩子谈判，最忌讳"我要赢"。赢了孩子，孩子就学会了两件事：撒谎和对抗。这本书的分蛋糕法放到家里同样成立——他想多玩十分钟，你想让他按时睡，那"按时睡"和"多玩十分钟"之间的增量是什么？可能是一起读十分钟书，然后关灯。这就是把蛋糕做大。</p>
+
+<div class="memo">
+  <h3>一 页 速 记</h3>
+  <ol>
+    <li>蛋糕 ＝ 合作总收益 －（我的替代方案 ＋ 你的替代方案）。</li>
+    <li>平分的是增量，不是总数。所以 7:5 比 6:6 更公平。</li>
+    <li>贡献跟规模、地位、强弱无关，只跟"缺了你会不会归零"有关。</li>
+    <li>别在中间价成交。武断和公平的中点，还是武断。</li>
+    <li>你更需要，不改变分配比例；但它会暴露你的着急，所以用条款去封装着急。</li>
+    <li>算清了账，再想怎么把饼做大——先做大，再分，顺序不能反。</li>
+  </ol>
+</div>
+
+<p>我常说，读书是一辈子的事。这本书最值钱的地方，不是让你在谈判桌上多拿三万块，而是让你在跟孩子谈睡觉时间的时候，少吼一次。</p>
+<p>你赢不了每一次谈判。但你可以让每一次谈判，都不结仇。</p>
+<p style="color:#8b8371;font-size:15px">—— 樊登式讲书，讲完了。这本书，值得你放在手边，遇事翻两页。</p>
+
+<footer>
+  <div style="margin-bottom:10px">
+    <span class="tag">谈判</span><span class="tag">博弈论</span><span class="tag">分配公平</span><span class="tag">分蛋糕法</span>
+  </div>
+  说明：本书观点、案例与数字出自《多赢谈判：用博弈论做大蛋糕、分好蛋糕》（巴里·J. 奈尔伯夫 著，熊浩、郜嘉奇 译，中信出版集团，2023 年 6 月）。樊登（帆书·樊登讲书）已上线本书解读；本页为依据原书内容与公开书摘整理的学习总结，采用樊登式讲述口吻演绎，<b>非原书原文摘录，也非樊登讲书逐字稿</b>。文中"45 条建议"部分为二次提炼，具体条款以原书为准。
+</footer>
+
+</div>
+</body>
+</html>
